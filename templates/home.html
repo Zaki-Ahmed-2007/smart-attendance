@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Smart Attendance · Campus Portal{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="eyebrow">SMART CAMPUS · ATTENDANCE MANAGEMENT</div>
+  <h1>Attendance, made <span>smarter.</span></h1>
+  <p>A secure, streamlined attendance experience for students and faculty. Scan, verify and keep every class organised.</p>
+  <div class="portal-grid">
+    <a class="portal-card" href="{{ url_for('login', role='student') }}"><div class="portal-icon student-icon">🎓</div><div class="card-kicker">STUDENT WORKSPACE</div><h2>Student Portal</h2><p>Scan the live classroom QR, confirm your attendance and review your attendance history.</p><span class="link-label">Continue as Student <b>→</b></span></a>
+    <a class="portal-card" href="{{ url_for('login', role='teacher') }}"><div class="portal-icon teacher-icon">👩‍🏫</div><div class="card-kicker">FACULTY WORKSPACE</div><h2>Faculty Portal</h2><p>Manage attendance sessions, display rotating QR codes and monitor class participation live.</p><span class="link-label">Continue as Teacher <b>→</b></span></a>
+  </div>
+  <div class="hero-note"><span class="live-dot"></span> Live QR verification <span>·</span> Secure sign-in <span>·</span> Real-time records</div>
+</section>
+{% endblock %}

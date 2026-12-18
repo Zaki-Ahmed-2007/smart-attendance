@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Sign In · Smart Attendance{% endblock %}
+{% block content %}
+<div class="login-card">
+  <div class="eyebrow">SECURE CAMPUS ACCESS</div>
+  <h1>Welcome back</h1>
+  <p>Sign in to continue to your attendance workspace.</p>
+  <div class="role-toggle" role="group" aria-label="Choose account type">
+    <a class="role-option {% if selected_role == 'student' %}selected{% endif %}" href="{{ url_for('login', role='student') }}">🎓 Student</a>
+    <a class="role-option {% if selected_role == 'teacher' %}selected{% endif %}" href="{{ url_for('login', role='teacher') }}">👩‍🏫 Teacher</a>
+  </div>
+  <form method="post" action="{{ url_for('login') }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <input type="hidden" name="role" value="{{ selected_role }}">
+    <label for="username">Username or email</label>
+    <input id="username" name="username" required autocomplete="username" placeholder="Enter your username">
+    <label for="password">Password</label>
+    <div class="password-wrap"><input id="password" type="password" name="password" required autocomplete="current-password" placeholder="Enter your password"><button class="password-toggle" type="button" onclick="const p=document.getElementById('password');p.type=p.type==='password'?'text':'password';this.textContent=p.type==='password'?'Show':'Hide'">Show</button></div>
+    <button class="btn full-width" type="submit">Sign in as {{ selected_role|title }} <span>→</span></button>
+  </form>
+  <p class="login-footnote">Your account role is verified securely by the server.</p>
+</div>
+{% endblock %}

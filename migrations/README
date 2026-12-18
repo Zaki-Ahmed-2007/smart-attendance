@@ -1,0 +1,3 @@
+Database schema is managed with Flask-Migrate/Alembic.
+Run `py -m flask --app app db upgrade` after configuring .env.
+Create future revisions with `py -m flask --app app db migrate -m "description"` and review generated SQL before applying.
